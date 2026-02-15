@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SchemeSathi</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="chatbot.js"></script>
+</head>
+
+<body>
+    <!-- Mobile Status Icon -->
+    <div id="networkStatus" class="status-icon" title="Checking Network...">
+        <!-- Signal Bars SVG -->
+        <svg id="signalIcon" class="status-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 22h20V2L2 22z" fill="none" />
+            <path d="M17 7L2 22h15V7zm3-2v17h2V5z" />
+        </svg>
+        <!-- WiFi SVG -->
+        <svg id="wifiIcon" class="status-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+            style="display: none;">
+            <path
+                d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z" />
+        </svg>
+        <span id="networkText" class="status-text">--</span>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="schemesathi_logo.svg" alt="SchemeSathi Logo" class="logo-img">
+                <span>SchemeSathi</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="govt_scheme.html" data-i18n="nav_home">Home</a></li>
+                <li><a href="schemes.html" data-i18n="nav_schemes">Schemes</a></li>
+                <li><a href="categories.html" data-i18n="nav_categories">Categories</a></li>
+                <li><a href="about_us.html" data-i18n="nav_about">About Us</a></li>
+                <li><a href="help-support.html" data-i18n="nav_help">Help & Support</a></li>
+            </ul>
+            <div class="nav-actions">
+                <select id="language-selector" onchange="changeLanguage(this.value)">
+                    <option value="en">English</option>
+                    <option value="hi">Hindi</option>
+                    <option value="mr">Marathi</option>
+                    <option value="ta">Tamil</option>
+                    <option value="te">Telugu</option>
+                    <option value="kn">Kannada</option>
+                    <option value="gu">Gujarati</option>
+                </select>
+                <a href="login.html" class="btn-nav-login" data-i18n="nav_login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="login-container">
+            <div class="breadcrumb">
+                <a href="govt_scheme.html" data-i18n="nav_home">Home</a> > <span data-i18n="nav_login">Login</span>
+            </div>
+
+            <div class="login-card">
+                <h2 data-i18n="login_title">User Login</h2>
+
+                <!-- Demo Credentials Box -->
+                <div
+                    style="background-color: #e8f5e9; border: 1px solid #2e7d32; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: left;">
+                    <strong style="color: #1b5e20;">Demo Credentials:</strong><br>
+                    <span style="font-size: 0.9rem; color: #333;">Email: <b>abc@gmail.com</b></span><br>
+                    <span style="font-size: 0.9rem; color: #333;">Password: <b>abc123</b></span>
+                </div>
+
+                <form id="loginForm">
+                    <div class="form-group input-with-icon">
+                        <label for="username" data-i18n="lbl_username">Username / Email / Mobile</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">👤</span>
+                            <input type="text" id="username" placeholder="Enter your ID" data-i18n="ph_username"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-group input-with-icon">
+                        <label for="password" data-i18n="lbl_password">Password</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="password" placeholder="Enter your password"
+                                data-i18n="ph_password" required>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox"> <span data-i18n="lbl_remember">Remember Me</span>
+                        </label>
+                        <a href="#" class="forgot-pw" data-i18n="login_forgot">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-login" data-i18n="btn_login">Login</button>
+
+                    <div class="register-link">
+                        <span data-i18n="login_no_account">Don't have an account?</span>
+                        <a href="#" data-i18n="login_signup">Register Here</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <!-- Section 1: About -->
+            <div class="footer-section about">
+                <h3><img src="schemesathi_logo.svg" alt="SchemeSathi Logo" class="footer-logo"> SchemeSathi</h3>
+                <p data-i18n="footer_desc">A student-led platform to help citizens understand government schemes easily.
+                </p>
+            </div>
+
+            <!-- Section 2: Quick Links -->
+            <div class="footer-section links">
+                <h4 data-i18n="footer_quick_links">Quick Links</h4>
+                <ul>
+                    <li><a href="govt_scheme.html" data-i18n="nav_home">Home</a></li>
+                    <li><a href="schemes.html" data-i18n="nav_schemes">Schemes</a></li>
+                    <li><a href="categories.html" data-i18n="nav_categories">Categories</a></li>
+                    <li><a href="about_us.html" data-i18n="nav_about">About Us</a></li>
+                    <li><a href="help-support.html" data-i18n="nav_help">Help & Support</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 3: Important Links -->
+            <div class="footer-section important">
+                <h4 data-i18n="footer_imp_links">Important Links</h4>
+                <ul>
+                    <li><a href="#" data-i18n="footer_privacy">Privacy Policy</a></li>
+                    <li><a href="#" data-i18n="footer_disclaimer">Disclaimer</a></li>
+                    <li><a href="#" data-i18n="footer_terms">Terms & Conditions</a></li>
+                    <li><a href="https://www.india.gov.in/" target="_blank" data-i18n="footer_official">Official
+                            Government Sources</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 4: Contact & Disclaimer -->
+            <div class="footer-section contact">
+                <h4 data-i18n="footer_contact">Contact & Support</h4>
+                <p><span data-i18n="footer_email">Email:</span> <a
+                        href="mailto:support@schemesathi.com">support@schemesathi.com</a></p>
+                <p><a href="help-support.html" class="footer-btn" data-i18n="footer_help_btn">Visit Help Center</a></p>
+
+                <div class="footer-disclaimer">
+                    <p><strong data-i18n="footer_disclaimer">Disclaimer:</strong> <span
+                            data-i18n="footer_disclaimer_desc">This is not an official government website. Information
+                            is for guidance only.</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> <span data-i18n="footer_copyright">SchemeSathi. Developed by students of
+                    Parul University.</span></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Inline Fallback Login Logic to ensure it works regardless of external script loading
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('loginForm');
+            if (loginForm) {
+                // Remove existing event listeners by cloning (optional, but ensures clean slate if script.js is buggy)
+                // const newForm = loginForm.cloneNode(true);
+                // loginForm.parentNode.replaceChild(newForm, loginForm);
+                // Actually, let's just add our own listener. If script.js also runs, it might double alert, but better than no alert.
+
+                loginForm.addEventListener('submit', function (e) {
+                    // Prevent default form submission which causes page reload
+                    e.preventDefault();
+                    e.stopPropagation(); // Try to stop other listeners if possible
+
+                    const username = document.getElementById('username').value.trim();
+                    const password = document.getElementById('password').value.trim();
+
+                    console.log("Inline Login attempt:", username);
+
+                    if (username === 'abc@gmail.com' && password === 'abc123') {
+                        const btn = loginForm.querySelector('button[type="submit"]');
+                        if (btn) {
+                            btn.textContent = 'Logging in...';
+                            btn.disabled = true;
+                        }
+
+                        // Set Auth Token
+                        localStorage.setItem('isLoggedIn', 'true');
+
+                        // Show success
+                        alert('Login Successful! Redirecting...');
+
+                        // Redirect
+                        window.location.href = 'govt_scheme.html';
+                    } else {
+                        alert('Invalid Credentials! Please use:\nEmail: abc@gmail.com\nPassword: abc123');
+                    }
+                    return false;
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

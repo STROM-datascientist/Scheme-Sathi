@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting... - SchemeSathi</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            flex-direction: column;
+            background-color: #f4f7f6;
+        }
+
+        .message-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+        }
+
+        h2 {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-home {
+            background-color: #2e7d32;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .btn-home:hover {
+            background-color: #1b5e20;
+        }
+    </style>
+    <script>
+        setTimeout(() => {
+            window.location.href = 'schemes.html';
+        }, 3000);
+    </script>
+</head>
+
+<body>
+    <div class="message-box">
+        <h2>Redirecting...</h2>
+        <p>The application link you clicked seems to be invalid or broken. We are redirecting you to the Schemes page
+            where you can find all valid schemes.</p>
+        <a href="schemes.html" class="btn-home">Go to Schemes Now</a>
+    </div>
+</body>
+
+</html>

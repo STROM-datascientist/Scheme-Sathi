@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup & Business Government Schemes - SchemeSathi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chatbot.css">
+    <style>
+        /* Modern, professional styling for Business schemes */
+        .scheme-card {
+            border-left: 5px solid #28a745;
+            /* Green accent for business/growth */
+        }
+
+        .page-title {
+            color: #2c3e50;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Mobile Status Icon -->
+    <div id="networkStatus" class="status-icon" title="Checking Network...">
+        <!-- Signal Bars SVG -->
+        <svg id="signalIcon" class="status-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 22h20V2L2 22z" fill="none" />
+            <path d="M17 7L2 22h15V7zm3-2v17h2V5z" />
+        </svg>
+        <!-- WiFi SVG -->
+        <svg id="wifiIcon" class="status-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+            style="display: none;">
+            <path
+                d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z" />
+        </svg>
+        <span id="networkText" class="status-text">--</span>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="schemesathi_logo.svg" alt="SchemeSathi Logo" class="logo-img">
+                <span>SchemeSathi</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="govt_scheme.html" data-i18n="nav_home">Home</a></li>
+                <li><a href="schemes.html" data-i18n="nav_schemes">Schemes</a></li>
+                <li><a href="categories.html" class="active" data-i18n="nav_categories">Categories</a></li>
+                <li><a href="about_us.html" data-i18n="nav_about">About Us</a></li>
+                <li><a href="login.html" data-i18n="nav_login">Login</a></li>
+                <li><a href="help-support.html" data-i18n="nav_help">Help & Support</a></li>
+                <li><a href="https://www.digilocker.gov.in" target="_blank" class="nav-external"
+                        data-i18n="nav_digilocker">🔐 DigiLocker</a></li>
+                <li>
+                    <select id="language-selector" onchange="changeLanguage(this.value)">
+                        <option value="en">English</option>
+                        <option value="hi">Hindi</option>
+                        <option value="mr">Marathi</option>
+                        <option value="ta">Tamil</option>
+                        <option value="te">Telugu</option>
+                        <option value="kn">Kannada</option>
+                        <option value="gu">Gujarati</option>
+                    </select>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="breadcrumb" style="padding: 1rem 2rem; background: #eee;">
+            <a href="govt_scheme.html" data-i18n="nav_home">Home</a> &gt; <span data-i18n="cat_startup">Startup &
+                Business</span>
+        </div>
+
+        <section class="schemes" style="padding-top: 1rem;">
+            <h1 class="page-title" style="text-align: center; margin-bottom: 2rem;">🚀 <span
+                    data-i18n="cat_startup">Startup & Business Government
+                    Schemes</span></h1>
+
+            <!-- Search Bar -->
+            <div class="search-bar" style="max-width: 600px; margin: 0 auto 2rem auto; display: flex; gap: 10px;">
+                <input type="text" id="schemeSearch" placeholder="Search schemes by name, benefit, or category..."
+                    onkeyup="filterSchemes()" data-i18n-placeholder="ph_search_schemes"
+                    style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                <button onclick="filterSchemes()" class="btn btn-primary" style="padding: 10px 20px;"
+                    data-i18n="btn_search">Search</button>
+            </div>
+
+            <div class="schemes-container" style="justify-content: center;">
+                <!-- Scheme Grid (Dynamic) -->
+                <div class="scheme-grid" id="schemeGrid" style="width: 100%; max-width: 1200px;">
+                    <!-- Schemes will be injected here by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <!-- Section 1: About -->
+            <div class="footer-section about">
+                <h3><img src="schemesathi_logo.svg" alt="SchemeSathi Logo" class="footer-logo"> SchemeSathi</h3>
+                <p data-i18n="footer_desc">A student-led platform to help citizens understand government schemes easily.
+                </p>
+            </div>
+
+            <!-- Section 2: Quick Links -->
+            <div class="footer-section links">
+                <h4 data-i18n="footer_quick_links">Quick Links</h4>
+                <ul>
+                    <li><a href="govt_scheme.html" data-i18n="nav_home">Home</a></li>
+                    <li><a href="schemes.html" data-i18n="nav_schemes">Schemes</a></li>
+                    <li><a href="categories.html" data-i18n="nav_categories">Categories</a></li>
+                    <li><a href="about_us.html" data-i18n="nav_about">About Us</a></li>
+                    <li><a href="help-support.html" data-i18n="nav_help">Help & Support</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 3: Important Links -->
+            <div class="footer-section important">
+                <h4 data-i18n="footer_imp_links">Important Links</h4>
+                <ul>
+                    <li><a href="#" data-i18n="footer_privacy">Privacy Policy</a></li>
+                    <li><a href="#" data-i18n="footer_disclaimer">Disclaimer</a></li>
+                    <li><a href="#" data-i18n="footer_terms">Terms & Conditions</a></li>
+                    <li><a href="https://www.india.gov.in/" target="_blank" data-i18n="footer_official">Official
+                            Government Sources</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 4: Contact & Disclaimer -->
+            <div class="footer-section contact">
+                <h4 data-i18n="footer_contact">Contact & Support</h4>
+                <p><span data-i18n="footer_email">Email:</span> <a
+                        href="mailto:support@schemesathi.com">support@schemesathi.com</a></p>
+                <p><a href="help-support.html" class="footer-btn" data-i18n="footer_help_btn">Visit Help Center</a></p>
+
+                <div class="footer-disclaimer">
+                    <p><strong data-i18n="footer_disclaimer">Disclaimer:</strong> <span
+                            data-i18n="footer_disclaimer_desc">This is not an official government website. Information
+                            is for guidance only.</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> <span data-i18n="footer_copyright">SchemeSathi. Developed by students of
+                    Parul University.</span></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+
+</html>

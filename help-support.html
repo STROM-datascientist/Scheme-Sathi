@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support - SchemeSathi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chatbot.css">
+    <style>
+        .help-container {
+            max-width: 800px;
+            margin: 4rem auto;
+            padding: 0 1rem;
+            text-align: center;
+        }
+
+        .help-header {
+            margin-bottom: 3rem;
+        }
+
+        .help-header h1 {
+            font-size: 2.5rem;
+            color: #0066cc;
+            margin-bottom: 0.5rem;
+        }
+
+        .help-header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .support-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .support-card {
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #eee;
+        }
+
+        .support-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            border-color: #0066cc;
+        }
+
+        .support-icon {
+            font-size: 2rem;
+            margin-right: 1.5rem;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f8ff;
+            border-radius: 50%;
+            color: #0066cc;
+        }
+
+        .support-info {
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .support-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+            color: #333;
+        }
+
+        .support-desc {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .arrow-icon {
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .help-header h1 {
+                font-size: 2rem;
+            }
+
+            .support-card {
+                padding: 1rem;
+            }
+
+            .support-icon {
+                font-size: 1.5rem;
+                width: 40px;
+                height: 40px;
+                margin-right: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Mobile Status Icon -->
+    <div id="networkStatus" class="status-icon" title="Checking Network...">
+        <!-- Signal Bars SVG -->
+        <svg id="signalIcon" class="status-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 22h20V2L2 22z" fill="none" />
+            <path d="M17 7L2 22h15V7zm3-2v17h2V5z" />
+        </svg>
+        <!-- WiFi SVG -->
+        <svg id="wifiIcon" class="status-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+            style="display: none;">
+            <path
+                d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z" />
+        </svg>
+        <span id="networkText" class="status-text">--</span>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="schemesathi_logo.svg" alt="SchemeSathi Logo" class="logo-img">
+                <span>SchemeSathi</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="govt_scheme.html" data-i18n="nav_home">Home</a></li>
+                <li><a href="schemes.html" data-i18n="nav_schemes">Schemes</a></li>
+                <li><a href="categories.html" data-i18n="nav_categories">Categories</a></li>
+                <li><a href="about_us.html" data-i18n="nav_about">About Us</a></li>
+                <li><a href="login.html" data-i18n="nav_login">Login</a></li>
+                <li><a href="help-support.html" class="active" data-i18n="nav_help">Help & Support</a></li>
+                <li><a href="https://www.digilocker.gov.in" target="_blank" class="nav-external"
+                        data-i18n="nav_digilocker">🔐 DigiLocker</a></li>
+                <li>
+                    <select id="language-selector" onchange="changeLanguage(this.value)">
+                        <option value="en">English</option>
+                        <option value="hi">Hindi</option>
+                        <option value="mr">Marathi</option>
+                        <option value="ta">Tamil</option>
+                        <option value="te">Telugu</option>
+                        <option value="kn">Kannada</option>
+                        <option value="gu">Gujarati</option>
+                    </select>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="help-container">
+            <div class="help-header">
+                <h1 data-i18n="help_title">Help & Support</h1>
+                <p data-i18n="help_subtitle">Choose the following option to get support from our team.</p>
+            </div>
+
+            <div class="support-options">
+                <!-- Phone Support -->
+                <a href="tel:18001234567" class="support-card">
+                    <div class="support-icon">📞</div>
+                    <div class="support-info">
+                        <div class="support-title" data-i18n="help_phone">Phone Support</div>
+                        <div class="support-desc">1800-123-4567</div>
+                    </div>
+                    <div class="arrow-icon">&#10095;</div>
+                </a>
+
+                <!-- Email Support -->
+                <a href="mailto:support@schemesathi.gov.in" class="support-card">
+                    <div class="support-icon">✉️</div>
+                    <div class="support-info">
+                        <div class="support-title" data-i18n="help_email">Email Support</div>
+                        <div class="support-desc">support@schemesathi.gov.in</div>
+                    </div>
+                    <div class="arrow-icon">&#10095;</div>
+                </a>
+
+                <!-- FAQ -->
+                <a href="#" class="support-card">
+                    <div class="support-icon">❓</div>
+                    <div class="support-info">
+                        <div class="support-title" data-i18n="help_faq">Frequency Asked Questions</div>
+                        <div class="support-desc" data-i18n="help_faq_desc">Find answers to common questions</div>
+                    </div>
+                    <div class="arrow-icon">&#10095;</div>
+                </a>
+
+                <!-- Send Feedback -->
+                <a href="#" class="support-card">
+                    <div class="support-icon">📝</div>
+                    <div class="support-info">
+                        <div class="support-title" data-i18n="help_feedback">Send Feedback</div>
+                        <div class="support-desc" data-i18n="help_feedback_desc">Share your suggestions</div>
+                    </div>
+                    <div class="arrow-icon">&#10095;</div>
+                </a>
+
+                <!-- Live Chat -->
+                <a href="#" class="support-card">
+                    <div class="support-icon">💬</div>
+                    <div class="support-info">
+                        <div class="support-title" data-i18n="help_chat">Live Chat</div>
+                        <div class="support-desc" data-i18n="help_chat_desc">Chat with our support executive</div>
+                    </div>
+                    <div class="arrow-icon">&#10095;</div>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <!-- Section 1: About -->
+            <div class="footer-section about">
+                <h3><img src="schemesathi_logo.svg" alt="SchemeSathi Logo" class="footer-logo"> SchemeSathi</h3>
+                <p data-i18n="footer_desc">A student-led platform to help citizens understand government schemes easily.
+                </p>
+            </div>
+
+            <!-- Section 2: Quick Links -->
+            <div class="footer-section links">
+                <h4 data-i18n="footer_quick_links">Quick Links</h4>
+                <ul>
+                    <li><a href="govt_scheme.html" data-i18n="nav_home">Home</a></li>
+                    <li><a href="schemes.html" data-i18n="nav_schemes">Schemes</a></li>
+                    <li><a href="categories.html" data-i18n="nav_categories">Categories</a></li>
+                    <li><a href="about_us.html" data-i18n="nav_about">About Us</a></li>
+                    <li><a href="help-support.html" data-i18n="nav_help">Help & Support</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 3: Important Links -->
+            <div class="footer-section important">
+                <h4 data-i18n="footer_imp_links">Important Links</h4>
+                <ul>
+                    <li><a href="#" data-i18n="footer_privacy">Privacy Policy</a></li>
+                    <li><a href="#" data-i18n="footer_disclaimer">Disclaimer</a></li>
+                    <li><a href="#" data-i18n="footer_terms">Terms & Conditions</a></li>
+                    <li><a href="https://www.india.gov.in/" target="_blank" data-i18n="footer_official">Official
+                            Government Sources</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 4: Contact & Disclaimer -->
+            <div class="footer-section contact">
+                <h4 data-i18n="footer_contact">Contact & Support</h4>
+                <p><span data-i18n="footer_email">Email:</span> <a
+                        href="mailto:support@schemesathi.com">support@schemesathi.com</a></p>
+                <p><a href="help-support.html" class="footer-btn" data-i18n="footer_help_btn">Visit Help Center</a></p>
+
+                <div class="footer-disclaimer">
+                    <p><strong data-i18n="footer_disclaimer">Disclaimer:</strong> <span
+                            data-i18n="footer_disclaimer_desc">This is not an official government website. Information
+                            is for guidance only.</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> <span data-i18n="footer_copyright">SchemeSathi. Developed by students of
+                    Parul University.</span></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+
+</html>
